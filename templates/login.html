@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+
+{% block navbar %}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:700px; padding-top:60px;">
+
+<div style="text-align:center; margin-bottom: 40px;">
+  <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 20px;">
+    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+    <circle cx="8" cy="12" r="1.5" fill="var(--primary)" stroke="none"/>
+    <circle cx="12" cy="12" r="1.5" fill="var(--primary)" stroke="none"/>
+    <circle cx="16" cy="12" r="1.5" fill="var(--primary)" stroke="none"/>
+  </svg>
+  <h1 style="font-size: 42px; font-weight: 700; margin-bottom:15px; letter-spacing: -0.5px;">
+    <span style="color: #ffffff;">Complaint</span> 
+    <span style="color: var(--primary);">Management</span> 
+    <span style="color: #ffffff;">System</span>
+  </h1>
+  <p style="color:var(--muted); font-size: 17px; margin-bottom: 5px;">Submit, track, and resolve complaints efficiently.</p>
+  <p style="color:var(--muted); font-size: 17px;">Transparent. Easy. Effective.</p>
+</div>
+
+<div class="card" style="padding: 35px 30px; max-width: 450px; margin: 0 auto;">
+  {% if messages %}
+  <div style="margin-bottom: 20px;">
+    {% for message in messages %}
+    <div style="padding: 12px; border-radius: 8px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: var(--danger); font-size: 14px; text-align: center;">
+      {{ message }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <form method="POST" action="{% url 'login' %}" style="display: flex; flex-direction: column; gap: 18px;">
+    {% csrf_token %}
+    <div>
+      <label style="display:block; margin-bottom:8px; font-size:14px; font-weight:500; color:var(--muted);">Username</label>
+      <input name="username" placeholder="Enter your username" required>
+    </div>
+    
+    <div>
+      <label style="display:block; margin-bottom:8px; font-size:14px; font-weight:500; color:var(--muted);">Password</label>
+      <input type="password" name="password" placeholder="••••••••" required>
+    </div>
+    
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:10px;">
+        <button type="submit" name="login_type" value="user" class="btn btn-primary">Login as User</button>
+        <button type="submit" name="login_type" value="admin" class="btn btn-danger">Login as Admin</button>
+    </div>
+  </form>
+
+  <p style="margin-top:25px; text-align:center; font-size: 14px; color: var(--muted);">
+    Don't have an account? <a href="{% url 'register' %}" style="color:var(--primary); font-weight:600;">Sign up</a>
+  </p>
+</div>
+
+</div>
+{% endblock %}
